@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-mwi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.malawimarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-mwi")
+  (:iri-base "https://itonami.cloud/ns/malawi-market-entry-compliance#")
+
+  (class :malawi-market-entry-compliance/ProcurementEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:malawi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :malawi-market-entry-compliance/entityId)
+    (:required [:malawi-market-entry-compliance/entityId :malawi-market-entry-compliance/legalName :malawi-market-entry-compliance/registrationNumber :malawi-market-entry-compliance/registrationDate :malawi-market-entry-compliance/isActive :malawi-market-entry-compliance/sectorCode])
+    (:invariant "A ProcurementEntity must hold at least one active CompanyRegistration and one valid TaxpayerIdentification before any ProcurementPhase may b")
+    (:meaning "governor"))
+
+  (class :malawi-market-entry-compliance/CompanyRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:malawi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :malawi-market-entry-compliance/registrationId)
+    (:required [:malawi-market-entry-compliance/registrationId :malawi-market-entry-compliance/companyName :malawi-market-entry-compliance/incorporationDate :malawi-market-entry-compliance/companyType :malawi-market-entry-compliance/paidUpCapital :malawi-market-entry-compliance/isActive :malawi-market-entry-compliance/entityId])
+    (:invariant "An MsmeEligibilityAssessment is eligible only if employeeCount and annualTurnover both fall within PPDA s.62(11) MSME thresholds as defined")
+    (:meaning "decision"))
+
+  (class :malawi-market-entry-compliance/TaxpayerIdentification
+    (:extends [:kotoba/Resource])
+    (:implements [:malawi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :malawi-market-entry-compliance/tpinId)
+    (:required [:malawi-market-entry-compliance/tpinId :malawi-market-entry-compliance/registeredEntityId :malawi-market-entry-compliance/issueDate :malawi-market-entry-compliance/taxCategory :malawi-market-entry-compliance/isValid :malawi-market-entry-compliance/registrationId])
+    (:invariant "ProcurementPhases linked to a ProcurementEntity must form a total order by phaseOrder with no gaps; each phase's startDate must be >= the pr")
+    (:meaning "workflow"))
+
+  (class :malawi-market-entry-compliance/MsmeEligibilityAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:malawi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :malawi-market-entry-compliance/assessmentId)
+    (:required [:malawi-market-entry-compliance/assessmentId :malawi-market-entry-compliance/assessedEntityId :malawi-market-entry-compliance/assessmentDate :malawi-market-entry-compliance/employeeCount :malawi-market-entry-compliance/annualTurnover :malawi-market-entry-compliance/isEligible :malawi-market-entry-compliance/setAsideCategory :malawi-market-entry-compliance/entityId])
+    (:invariant "Every ProcurementPhase must be linked to at least one StatuteProvision whose actNumber matches 'No. 7 of 2025' or a later-amended Act.")
+    (:meaning "audit"))
+
+  (class :malawi-market-entry-compliance/ProcurementPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:malawi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :malawi-market-entry-compliance/phaseId)
+    (:required [:malawi-market-entry-compliance/phaseId :malawi-market-entry-compliance/phaseName :malawi-market-entry-compliance/phaseOrder :malawi-market-entry-compliance/startDate :malawi-market-entry-compliance/endDate :malawi-market-entry-compliance/isCompleted :malawi-market-entry-compliance/entityId])
+    (:invariant "A TaxpayerIdentification's registeredEntityId must resolve to a CompanyRegistration that is linked to a ProcurementEntity; orphaned TPINs ar")
+    (:meaning "invariant"))
+
+  (class :malawi-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:malawi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :malawi-market-entry-compliance/provisionId)
+    (:required [:malawi-market-entry-compliance/provisionId :malawi-market-entry-compliance/actNumber :malawi-market-entry-compliance/sectionNumber :malawi-market-entry-compliance/subsectionNumber :malawi-market-entry-compliance/provisionText :malawi-market-entry-compliance/effectiveDate :malawi-market-entry-compliance/phaseId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A specific provision from Act No. 7 of 2025 or related Malawi statute used for compliance governance."))
+
+  (relation :malawi-market-entry-compliance/hasCompanyRegistration
+    (:from :malawi-market-entry-compliance/ProcurementEntity)
+    (:to :malawi-market-entry-compliance/CompanyRegistration)
+    (:foreign-key :malawi-market-entry-compliance/entityId))
+
+  (relation :malawi-market-entry-compliance/holdsTaxpayerIdentification
+    (:from :malawi-market-entry-compliance/CompanyRegistration)
+    (:to :malawi-market-entry-compliance/TaxpayerIdentification)
+    (:foreign-key :malawi-market-entry-compliance/registrationId))
+
+  (relation :malawi-market-entry-compliance/undergoesEligibilityAssessment
+    (:from :malawi-market-entry-compliance/ProcurementEntity)
+    (:to :malawi-market-entry-compliance/MsmeEligibilityAssessment)
+    (:foreign-key :malawi-market-entry-compliance/entityId))
+
+  (relation :malawi-market-entry-compliance/proceedsThroughPhase
+    (:from :malawi-market-entry-compliance/ProcurementEntity)
+    (:to :malawi-market-entry-compliance/ProcurementPhase)
+    (:foreign-key :malawi-market-entry-compliance/entityId))
+
+  (relation :malawi-market-entry-compliance/governedByProvision
+    (:from :malawi-market-entry-compliance/ProcurementPhase)
+    (:to :malawi-market-entry-compliance/StatuteProvision)
+    (:foreign-key :malawi-market-entry-compliance/phaseId))
+
+  (action :malawi-market-entry-compliance/register-procurement-entity
+    (:target :malawi-market-entry-compliance/ProcurementEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new PPDA procurement registration record for a public-sector entity."))
+
+  (action :malawi-market-entry-compliance/assess-msme-eligibility
+    (:target :malawi-market-entry-compliance/MsmeEligibilityAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the PPDA s.62(11) 60%/40% set-aside eligibility check against employee count and annual turnover thresholds."))
+
+  (action :malawi-market-entry-compliance/advance-procurement-phase
+    (:target :malawi-market-entry-compliance/ProcurementPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark the current procurement phase as completed and transition to the next phase."))
+
+  (action :malawi-market-entry-compliance/validate-taxpayer-identification
+    (:target :malawi-market-entry-compliance/TaxpayerIdentification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-validate an MRA TPIN against current MRA records and update validity status."))
+
+  (action :malawi-market-entry-compliance/suspend-company-registration
+    (:target :malawi-market-entry-compliance/CompanyRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a CRIPC company registration as inactive pending compliance review."))
+
+)
