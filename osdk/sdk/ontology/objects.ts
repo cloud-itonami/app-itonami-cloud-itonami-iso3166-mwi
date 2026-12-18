@@ -1,6 +1,6 @@
-export { CompanyRegistration } from './objects/CompanyRegistration.js';
-export { MsmeEligibilityAssessment } from './objects/MsmeEligibilityAssessment.js';
-export { ProcurementEntity } from './objects/ProcurementEntity.js';
-export { ProcurementPhase } from './objects/ProcurementPhase.js';
-export { StatuteProvision } from './objects/StatuteProvision.js';
-export { TaxpayerIdentification } from './objects/TaxpayerIdentification.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166MwiConceptNode } from './objects/Iso3166MwiConceptNode.js';
+export { Iso3166MwiCrosswalkEdge } from './objects/Iso3166MwiCrosswalkEdge.js';
+export { Iso3166MwiReceipt } from './objects/Iso3166MwiReceipt.js';
+export { Iso3166MwiSchemeEntry } from './objects/Iso3166MwiSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
