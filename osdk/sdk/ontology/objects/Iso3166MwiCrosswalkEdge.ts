@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementEntity } from './ProcurementEntity.js';
-import type { TaxpayerIdentification } from './TaxpayerIdentification.js';
+import type { Iso3166MwiConceptNode } from './Iso3166MwiConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CompanyRegistration {
+export namespace Iso3166MwiCrosswalkEdge {
   export type PropertyKeys =
-    | 'companyName'
-    | 'companyType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'incorporationDate'
-    | 'isActive'
-    | 'paidUpCapital'
-    | 'registrationId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly procurementEntity: $SingleLinkAccessor<ProcurementEntity>;
-    readonly taxpayerIdentifications: TaxpayerIdentification.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166MwiConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompanyName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly companyName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompanyType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly companyType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +58,15 @@ export namespace CompanyRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace CompanyRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'IncorporationDate'
+     *   display name: 'MappingRelation'
      */
-    readonly incorporationDate: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaidUpCapital'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly paidUpCapital: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly registrationId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace CompanyRegistration {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CompanyRegistration, CompanyRegistration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MwiCrosswalkEdge, Iso3166MwiCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CompanyRegistration.Props = keyof CompanyRegistration.Props,
-  > = $Osdk.Instance<CompanyRegistration, OPTIONS, K>;
+    K extends keyof Iso3166MwiCrosswalkEdge.Props = keyof Iso3166MwiCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166MwiCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CompanyRegistration.Props = keyof CompanyRegistration.Props,
+    K extends keyof Iso3166MwiCrosswalkEdge.Props = keyof Iso3166MwiCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CompanyRegistration extends $ObjectTypeDefinition {
+export interface Iso3166MwiCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CompanyRegistration';
-  primaryKeyApiName: 'registrationId';
+  apiName: 'Iso3166MwiCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CompanyRegistration.ObjectSet;
-    props: CompanyRegistration.Props;
-    linksType: CompanyRegistration.Links;
-    strictProps: CompanyRegistration.StrictProps;
-    requiredProps: 'registrationId';
-    apiName: 'CompanyRegistration';
-    description: "A business/company registration record held by CRIPC (successor to Registrar General's Department since 1 April 2026).";
-    displayName: 'Company Registration';
+    objectSet: Iso3166MwiCrosswalkEdge.ObjectSet;
+    props: Iso3166MwiCrosswalkEdge.Props;
+    linksType: Iso3166MwiCrosswalkEdge.Links;
+    strictProps: Iso3166MwiCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166MwiCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-MWI concepts to external registries.';
+    displayName: 'ISO3166-MWI Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface CompanyRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      procurementEntity: $ObjectMetadata.Link<ProcurementEntity, false>;
-      taxpayerIdentifications: $ObjectMetadata.Link<TaxpayerIdentification, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166MwiConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'registrationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompanyName'
+       *   display name: 'CanonicalTargetId'
        */
-      companyName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompanyType'
+       *   display name: 'ConceptNodeId'
        */
-      companyType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +193,15 @@ export interface CompanyRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface CompanyRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncorporationDate'
+       *   display name: 'MappingRelation'
        */
-      incorporationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaidUpCapital'
+       *   display name: 'RepositoryAnchorId'
        */
-      paidUpCapital: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'TargetConceptCode'
        */
-      registrationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface CompanyRegistration extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CompanyRegistration';
+    rid: 'ri.Iso3166MwiCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'registrationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CompanyRegistration = {
+export const Iso3166MwiCrosswalkEdge = {
   type: 'object',
-  apiName: 'CompanyRegistration',
+  apiName: 'Iso3166MwiCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'registrationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CompanyRegistration',
+    rid: 'ri.Iso3166MwiCrosswalkEdge',
   },
-} satisfies CompanyRegistration & { internalDoNotUseMetadata: { rid: string } } as CompanyRegistration;
+} satisfies Iso3166MwiCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166MwiCrosswalkEdge;
